@@ -21,6 +21,7 @@ import SeverityChart from "@/components/charts/SeverityChart";
 import RecentActivity from "@/components/dashboard/RecentActivity";
 
 import { networkAPI } from "@/services/api";
+import { APP_CONFIG, IS_PUBLIC_DEMO } from "@/lib/config";
 import type {
   DashboardData,
   TrafficPoint,
@@ -34,7 +35,9 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(false);
   const [running, setRunning] = useState(false);
   const [traffic, setTraffic] = useState<TrafficType>("mixed");
-  const [batchSize, setBatchSize] = useState(50);
+  const [batchSize, setBatchSize] = useState<number>(
+    IS_PUBLIC_DEMO ? 10 : 50
+  );
   const [speed, setSpeed] = useState(5000);
   const [error, setError] = useState("");
 
@@ -76,7 +79,10 @@ export default function Dashboard() {
     setLoading(true);
 
     try {
-      await networkAPI.simulate(batchSize, traffic);
+      await networkAPI.simulate(
+        Math.min(batchSize, APP_CONFIG.simulation.maxBatchSize),
+        traffic
+      );
       await refresh();
     } catch {
       setError("Traffic simulation failed.");
@@ -90,13 +96,13 @@ export default function Dashboard() {
   useEffect(() => {
     const initialRefresh = setTimeout(() => { void refresh(); }, 0);
 
-    const interval = setInterval(refresh, 5000);
+    const interval = setInterval(refresh, APP_CONFIG.polling.intervalMs);
 
     return () => { clearTimeout(initialRefresh); clearInterval(interval); };
   }, [refresh]);
 
   useEffect(() => {
-    if (!running) return;
+    if (!running || IS_PUBLIC_DEMO) return;
 
     const interval = setInterval(simulate, speed);
 
@@ -171,7 +177,9 @@ export default function Dashboard() {
                 : "bg-slate-500"
             }`} />
 
-            {running ? "Simulation Active" : "Simulation Paused"}
+            {IS_PUBLIC_DEMO
+              ? "Manual Simulation Mode"
+              : running ? "Simulation Active" : "Simulation Paused"}
           </div>
         </div>
 
@@ -202,10 +210,14 @@ export default function Dashboard() {
               onChange={(e) => setBatchSize(Number(e.target.value))}
               className="w-full rounded-lg border border-slate-700 bg-slate-950 p-3 text-sm text-slate-200"
             >
-              <option value={10}>10 Records</option>
-              <option value={25}>25 Records</option>
-              <option value={50}>50 Records</option>
-              <option value={100}>100 Records</option>
+              {APP_CONFIG.simulation.batchOptions.map((size) => (
+                <option key={size} value={size}>
+                  {size} Records
+                </option>
+              ))}
+
+
+
             </select>
           </div>
 
@@ -216,6 +228,7 @@ export default function Dashboard() {
 
             <select
               value={speed}
+              disabled={IS_PUBLIC_DEMO}
               onChange={(e) => setSpeed(Number(e.target.value))}
               className="w-full rounded-lg border border-slate-700 bg-slate-950 p-3 text-sm text-slate-200"
             >
@@ -229,7 +242,7 @@ export default function Dashboard() {
           <div className="flex items-end">
             <button
               onClick={() => setRunning((previous) => !previous)}
-              disabled={loading && !running}
+              disabled={IS_PUBLIC_DEMO || (loading && !running)}
               className={`flex w-full items-center justify-center gap-2 rounded-lg p-3 text-sm font-semibold disabled:opacity-50 ${
                 running
                   ? "border border-red-500/30 bg-red-500/10 text-red-400"
@@ -238,7 +251,9 @@ export default function Dashboard() {
             >
               {running ? <Pause size={16} /> : <Play size={16} />}
 
-              {running ? "Pause Monitoring" : "Start Monitoring"}
+              {IS_PUBLIC_DEMO
+                ? "Manual Simulation Only"
+                : running ? "Pause Monitoring" : "Start Monitoring"}
             </button>
           </div>
         </div>

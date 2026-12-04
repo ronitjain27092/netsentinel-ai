@@ -502,3 +502,40 @@ Computer Science Undergraduate
 Interests: Artificial Intelligence, Machine Learning,
 Software Engineering, Network Intelligence and Quality Assurance.
 
+
+## Deployment and Public Demonstration
+
+NetSentinel AI supports two application modes.
+
+| Feature | Local Mode | Public Demo |
+|---|---|---|
+| Automatic monitoring | Enabled | Disabled |
+| Simulation batch limit | 100 | 25 |
+| CSV analysis | Enabled | Disabled |
+| Dashboard polling | 5 seconds | 15 seconds |
+| Database retention | Unlimited | 5,000 records |
+| Persistent storage | Supported | Not guaranteed |
+| API rate limiting | Disabled | Enabled |
+
+### Latest Local Verification
+
+- Backend and ML tests: 155 passed
+- Frontend tests: 74 passed
+- Total automated tests: 229 passed
+- Local production verification: Passed
+- Public demo verification: Passed
+
+### Dataset Attribution
+
+CIC-IDS2017, Canadian Institute for Cybersecurity,
+University of New Brunswick.
+
+https://www.unb.ca/cic/datasets/ids-2017.html
+
+Sharafaldin, I., Lashkari, A. H., and Ghorbani, A. A.
+"Toward Generating a New Intrusion Detection Dataset
+and Intrusion Traffic Characterization."
+ICISSP, 2018.
+
+See [DATASET_LICENSE.md](DATASET_LICENSE.md)
+for dataset attribution and redistribution details.

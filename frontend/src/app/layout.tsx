@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
 import Sidebar from "@/components/layout/Sidebar";
+import DemoBanner from "@/components/layout/DemoBanner";
 
 import "./globals.css";
 
@@ -36,6 +37,8 @@ export default function RootLayout({
         <Sidebar />
 
         <div className="ml-64 min-h-screen min-w-0">
+          <DemoBanner />
+
           {children}
         </div>
       </body>

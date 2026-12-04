@@ -23,6 +23,7 @@ import type { DeviceData } from "@/components/network/DeviceNode";
 import type { DashboardData } from "@/types/network";
 
 import { networkAPI } from "@/services/api";
+import { APP_CONFIG } from "@/lib/config";
 
 export default function NetworkPage() {
   const [dashboard, setDashboard] =
@@ -47,7 +48,7 @@ export default function NetworkPage() {
   useEffect(() => {
     const initialRefresh = setTimeout(() => { void refresh(); }, 0);
 
-    const interval = setInterval(refresh, 5000);
+    const interval = setInterval(refresh, APP_CONFIG.polling.intervalMs);
 
     return () => { clearTimeout(initialRefresh); clearInterval(interval); };
   }, [refresh]);

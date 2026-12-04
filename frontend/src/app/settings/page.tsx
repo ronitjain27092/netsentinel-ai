@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
@@ -15,9 +14,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL ||
-  "http://127.0.0.1:8001";
+import { API_URL, APP_CONFIG, IS_PUBLIC_DEMO } from "@/lib/config";
 
 interface HealthData {
   status: string;
@@ -252,6 +249,11 @@ export default function SettingsPage() {
             />
 
             <InfoRow
+              label="Configured Retention"
+              value={APP_CONFIG.database.maxRecords === null ? "Unlimited" : `${APP_CONFIG.database.maxRecords.toLocaleString("en-US")} records (demo default)`}
+            />
+
+            <InfoRow
               label="Stored Predictions"
               value={
                 database?.total_predictions.toLocaleString()
@@ -329,7 +331,7 @@ export default function SettingsPage() {
             />
             <InfoRow
               label="Detection Mode"
-              value="Dataset Replay / CSV / API"
+              value={IS_PUBLIC_DEMO ? "Dataset Replay" : "Dataset Replay / CSV / API"}
             />
           </div>
         </section>
@@ -343,16 +345,20 @@ export default function SettingsPage() {
           <div className="mt-4">
             <InfoRow
               label="Application"
-              value="NetSentinel AI"
+              value={APP_CONFIG.name}
             />
-            <InfoRow label="Version" value="1.0.0" />
+            <InfoRow label="Version" value={APP_CONFIG.version} />
             <InfoRow label="Frontend" value="Next.js" />
             <InfoRow label="Language" value="TypeScript / Python" />
             <InfoRow label="Interface" value="Dark Mode" />
-            <InfoRow label="Dashboard Refresh" value="5 seconds" />
-            <InfoRow label="CSV Batch Size" value="100 records" />
-            <InfoRow label="Maximum CSV Records" value="10,000" />
-            <InfoRow label="Maximum CSV Size" value="20 MB" />
+            <InfoRow label="Application Mode" value={IS_PUBLIC_DEMO ? "Public Demo" : "Local"} />
+            <InfoRow label="Dashboard Refresh" value={`${APP_CONFIG.polling.intervalMs / 1000} seconds`} />
+            <InfoRow label="Automatic Monitoring" value={APP_CONFIG.simulation.automaticEnabled ? "Enabled" : "Disabled"} />
+            <InfoRow label="Simulation Batch Limit" value={`${APP_CONFIG.simulation.maxBatchSize} records`} />
+            <InfoRow label="CSV Analysis" value={APP_CONFIG.analysis.enabled ? "Enabled" : "Disabled"} />
+            <InfoRow label="CSV Batch Size" value={APP_CONFIG.analysis.enabled ? `${APP_CONFIG.analysis.batchSize} records` : "Local mode only"} />
+            <InfoRow label="Maximum CSV Records" value={APP_CONFIG.analysis.enabled ? APP_CONFIG.analysis.maxRows.toLocaleString("en-US") : "Local mode only"} />
+            <InfoRow label="Maximum CSV Size" value={APP_CONFIG.analysis.enabled ? `${APP_CONFIG.analysis.maxFileSizeMB} MB` : "Local mode only"} />
           </div>
         </section>
       </div>
@@ -365,9 +371,9 @@ export default function SettingsPage() {
 
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            ["Backend and ML Tests", "126"],
+            ["Backend and ML Tests", "155"],
             ["Frontend Tests", "74"],
-            ["Total Automated Tests", "200"],
+            ["Total Automated Tests", "229"],
             ["Backend Coverage", "98%"],
           ].map(([label, value]) => (
             <div
@@ -386,8 +392,7 @@ export default function SettingsPage() {
         </div>
 
         <p className="mt-4 text-xs text-slate-500">
-          Recorded results from the initial automated
-          testing milestone. These are not live test results.
+          Recorded results from previous automated test runs. Backend coverage of 98% refers to the initial 126-test milestone, not the latest 155-test run. These are not live test results.
         </p>
       </section>
 
@@ -405,9 +410,10 @@ export default function SettingsPage() {
           </p>
 
           <p>
-            Network traffic is replayed from a historical
-            dataset or supplied through CSV and API requests.
-            Live packet capture is not implemented.
+            {IS_PUBLIC_DEMO
+              ? "Network traffic is replayed from sample data. Custom predictions and CSV uploads are disabled in public mode. Demo records are shared and may be deleted or reset."
+              : "Network traffic is replayed from a historical dataset or supplied through CSV and API requests."}
+            {" "}Live packet capture is not implemented.
           </p>
 
           <p>

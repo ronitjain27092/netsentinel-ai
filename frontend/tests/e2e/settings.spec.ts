@@ -188,6 +188,7 @@ test.describe("Settings functionality", () => {
     }
   });
 
+
   test("application configuration is displayed", async ({ page }) => {
     const section = page.locator("section").filter({
       has: page.getByRole("heading", {
@@ -196,20 +197,29 @@ test.describe("Settings functionality", () => {
       }),
     });
 
-    for (const value of [
-      "NetSentinel AI",
-      "1.0.0",
-      "Next.js",
-      "TypeScript / Python",
-      "5 seconds",
-      "100 records",
-      "10,000",
-      "20 MB",
-    ]) {
+    const expectedConfiguration = [
+      ["Application", "NetSentinel AI"],
+      ["Version", "1.0.0"],
+      ["Frontend", "Next.js"],
+      ["Language", "TypeScript / Python"],
+      ["Interface", "Dark Mode"],
+      ["Application Mode", "Local"],
+      ["Dashboard Refresh", "5 seconds"],
+      ["Automatic Monitoring", "Enabled"],
+      ["Simulation Batch Limit", "100 records"],
+      ["CSV Analysis", "Enabled"],
+      ["CSV Batch Size", "100 records"],
+      ["Maximum CSV Records", "10,000"],
+      ["Maximum CSV Size", "20 MB"],
+    ];
+
+    for (const [label, value] of expectedConfiguration) {
+      const row = section
+        .getByText(label, { exact: true })
+        .locator("..");
+
       await expect(
-        section.getByText(value, {
-          exact: true,
-        })
+        row.getByText(value, { exact: true })
       ).toBeVisible();
     }
   });
@@ -223,9 +233,9 @@ test.describe("Settings functionality", () => {
     });
 
    for (const value of [
-    "126",
+    "155",
     "74",
-    "200",
+    "229",
     "98%",
     ]) {
       await expect(

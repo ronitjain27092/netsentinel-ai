@@ -42,3 +42,14 @@ reports/testing/backend_results.xml
 reports/testing/unit_coverage/
 reports/testing/unit_results.xml
 backend-ci-results.xml
+
+# Production environment and local deployment artifacts
+.venv-production/
+deployment-artifacts/
+# Required public deployment artifacts
+!models/xgboost.joblib
+!models/isolation_forest.joblib
+!models/scaler.joblib
+!models/label_encoder.joblib
+!models/feature_names.json
+!data/processed/test.npz

@@ -22,6 +22,7 @@ import AlertTable from "@/components/alerts/AlertTable";
 import ThreatDetails from "@/components/alerts/ThreatDetails";
 
 import { networkAPI } from "@/services/api";
+import { APP_CONFIG } from "@/lib/config";
 import type { ThreatRecord } from "@/types/network";
 
 export default function AlertsPage() {
@@ -50,7 +51,7 @@ export default function AlertsPage() {
   useEffect(() => {
     const initialRefresh = setTimeout(() => { void refresh(); }, 0);
 
-    const interval = setInterval(refresh, 5000);
+    const interval = setInterval(refresh, APP_CONFIG.polling.intervalMs);
 
     return () => { clearTimeout(initialRefresh); clearInterval(interval); };
   }, [refresh]);
@@ -224,7 +225,7 @@ export default function AlertsPage() {
       <p className="text-xs text-slate-500">
         Showing {filtered.length} matching alerts from
         the latest {alerts.length} loaded records.
-        Refreshes automatically every five seconds.
+        Refreshes automatically every {APP_CONFIG.polling.intervalMs / 1000} seconds.
       </p>
 
       {loading ? (

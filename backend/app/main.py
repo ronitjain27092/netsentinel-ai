@@ -1,4 +1,6 @@
 
+import os
+
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from pathlib import Path
@@ -8,6 +10,7 @@ import numpy as np
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
+from backend.app.core.protection import PublicDemoProtection
 from backend.app.services.predictor import PredictionService
 
 from backend.app.schemas.prediction import (
@@ -21,6 +24,7 @@ from backend.app.db.database import (
 )
 
 from backend.app.db.repository import PredictionRepository
+from backend.app.db.retention import DatabaseRetention
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -32,6 +36,8 @@ state = {}
 async def lifespan(app: FastAPI):
 
     initialize_database()
+
+    DatabaseRetention.enforce()
 
     print("Persistent database initialized.")
 
@@ -66,14 +72,26 @@ app = FastAPI(
 )
 
 
+allowed_origins = [
+    origin.strip()
+    for origin in os.getenv(
+        "NETSENTINEL_ALLOWED_ORIGINS",
+        "http://localhost:3000,http://127.0.0.1:3000",
+    ).split(",")
+    if origin.strip()
+]
+
+
+# Register protection before CORS so that
+# rejected requests also receive CORS headers.
+
+app.add_middleware(PublicDemoProtection)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",
-        "http://127.0.0.1:3000",
-    ],
+    allow_origins=allowed_origins,
     allow_credentials=False,
-    allow_methods=["*"],
+    allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
 )
 
@@ -183,6 +201,8 @@ def batch_predict(request: BatchPredictionRequest):
             detail=str(error),
         )
 
+    # Save only after all predictions succeed.
+
     PredictionRepository.save_batch(results)
 
     return {
@@ -202,6 +222,24 @@ def simulate(
     count: int = Query(default=10, ge=1, le=100),
     traffic: str = Query(default="mixed"),
 ):
+
+    # Restrict simulation size in public demo mode.
+
+    if (
+        os.getenv(
+            "NETSENTINEL_PUBLIC_DEMO",
+            "false",
+        ).lower() == "true"
+        and count > 25
+    ):
+
+        raise HTTPException(
+            status_code=422,
+            detail=(
+                "Public demo simulations are "
+                "limited to 25 records."
+            ),
+        )
 
     if "demo_X" not in state:
 
@@ -281,7 +319,14 @@ def simulate(
 
         results.append(result)
 
+    # Save simulation results.
+
     PredictionRepository.save_batch(results)
+
+    # Enforce database retention in public demo mode.
+    # Local mode remains unaffected.
+
+    DatabaseRetention.enforce()
 
     return {
         "total": len(results),
@@ -340,7 +385,12 @@ def database_statistics():
 
     return {
         "engine": "SQLite",
-        "persistent_storage": True,
+        "persistent_storage": (
+            os.getenv(
+                "NETSENTINEL_PERSISTENT_STORAGE",
+                "true",
+            ).lower() == "true"
+        ),
         "database_size_kb": round(
             database_size / 1024,
             2,

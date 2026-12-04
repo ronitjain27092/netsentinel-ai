@@ -1,27 +1,38 @@
 
 import os
 import tempfile
+
 from pathlib import Path
 
 import pytest
 
 
-# Configure an isolated database before importing the application.
+# Isolate the test environment from production settings.
+
 TEST_DIRECTORY = tempfile.TemporaryDirectory(
     prefix="netsentinel-tests-"
 )
 
-TEST_DATABASE = (
-    Path(TEST_DIRECTORY.name) / "test.db"
+TEST_DATABASE = Path(TEST_DIRECTORY.name) / "test.db"
+
+os.environ["NETSENTINEL_DATABASE_PATH"] = str(TEST_DATABASE)
+
+os.environ["NETSENTINEL_PUBLIC_DEMO"] = "false"
+
+os.environ["NETSENTINEL_PERSISTENT_STORAGE"] = "true"
+
+os.environ["NETSENTINEL_ALLOWED_ORIGINS"] = (
+    "http://localhost:3000,http://127.0.0.1:3000"
 )
 
-os.environ["NETSENTINEL_DATABASE_PATH"] = str(
-    TEST_DATABASE
-)
+
+# Import application modules only after configuring
+# the isolated test environment.
 
 import numpy as np
 
 from fastapi.testclient import TestClient
+
 from sqlalchemy import delete
 
 from backend.app.main import app, state

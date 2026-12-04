@@ -44,7 +44,7 @@ jobs:
 
       - name: Run artifact-independent backend tests
         run: |
-          python -m pytest tests/unit/test_schemas.py --junitxml=backend-ci-results.xml
+          python -m pytest tests/unit/test_schemas.py tests/unit/test_protection.py --junitxml=backend-ci-results.xml
 
       - name: Upload backend test results
         if: always()
