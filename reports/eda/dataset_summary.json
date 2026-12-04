@@ -1,0 +1,193 @@
+{
+    "total_files": 8,
+    "total_rows": 2830743,
+    "total_columns": 79,
+    "total_classes": 15,
+    "benign_records": 2273097,
+    "malicious_records": 557646,
+    "missing_values": {
+        "Flow Bytes/s": 1358
+    },
+    "infinite_values": {
+        "Flow Bytes/s": 1509,
+        "Flow Packets/s": 2867
+    },
+    "label_distribution": {
+        "BENIGN": 2273097,
+        "DDoS": 128027,
+        "PortScan": 158930,
+        "Bot": 1966,
+        "Infiltration": 36,
+        "Web Attack ï¿½ Brute Force": 1507,
+        "Web Attack ï¿½ XSS": 652,
+        "Web Attack ï¿½ Sql Injection": 21,
+        "FTP-Patator": 7938,
+        "SSH-Patator": 5897,
+        "DoS slowloris": 5796,
+        "DoS Hulk": 231073,
+        "DoS Slowhttptest": 5499,
+        "DoS GoldenEye": 10293,
+        "Heartbleed": 11
+    },
+    "columns": [
+        "ACK Flag Count",
+        "Active Max",
+        "Active Mean",
+        "Active Min",
+        "Active Std",
+        "Average Packet Size",
+        "Avg Bwd Segment Size",
+        "Avg Fwd Segment Size",
+        "Bwd Avg Bulk Rate",
+        "Bwd Avg Bytes/Bulk",
+        "Bwd Avg Packets/Bulk",
+        "Bwd Header Length",
+        "Bwd IAT Max",
+        "Bwd IAT Mean",
+        "Bwd IAT Min",
+        "Bwd IAT Std",
+        "Bwd IAT Total",
+        "Bwd PSH Flags",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Min",
+        "Bwd Packet Length Std",
+        "Bwd Packets/s",
+        "Bwd URG Flags",
+        "CWE Flag Count",
+        "Destination Port",
+        "Down/Up Ratio",
+        "ECE Flag Count",
+        "FIN Flag Count",
+        "Flow Bytes/s",
+        "Flow Duration",
+        "Flow IAT Max",
+        "Flow IAT Mean",
+        "Flow IAT Min",
+        "Flow IAT Std",
+        "Flow Packets/s",
+        "Fwd Avg Bulk Rate",
+        "Fwd Avg Bytes/Bulk",
+        "Fwd Avg Packets/Bulk",
+        "Fwd Header Length",
+        "Fwd Header Length.1",
+        "Fwd IAT Max",
+        "Fwd IAT Mean",
+        "Fwd IAT Min",
+        "Fwd IAT Std",
+        "Fwd IAT Total",
+        "Fwd PSH Flags",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Std",
+        "Fwd Packets/s",
+        "Fwd URG Flags",
+        "Idle Max",
+        "Idle Mean",
+        "Idle Min",
+        "Idle Std",
+        "Init_Win_bytes_backward",
+        "Init_Win_bytes_forward",
+        "Label",
+        "Max Packet Length",
+        "Min Packet Length",
+        "PSH Flag Count",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "RST Flag Count",
+        "SYN Flag Count",
+        "Subflow Bwd Bytes",
+        "Subflow Bwd Packets",
+        "Subflow Fwd Bytes",
+        "Subflow Fwd Packets",
+        "Total Backward Packets",
+        "Total Fwd Packets",
+        "Total Length of Bwd Packets",
+        "Total Length of Fwd Packets",
+        "URG Flag Count",
+        "act_data_pkt_fwd",
+        "min_seg_size_forward"
+    ],
+    "files": [
+        {
+            "file": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+            "rows": 225745,
+            "size_mb": 73.55,
+            "labels": {
+                "BENIGN": 97718,
+                "DDoS": 128027
+            }
+        },
+        {
+            "file": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+            "rows": 286467,
+            "size_mb": 73.34,
+            "labels": {
+                "BENIGN": 127537,
+                "PortScan": 158930
+            }
+        },
+        {
+            "file": "Friday-WorkingHours-Morning.pcap_ISCX.csv",
+            "rows": 191033,
+            "size_mb": 55.62,
+            "labels": {
+                "BENIGN": 189067,
+                "Bot": 1966
+            }
+        },
+        {
+            "file": "Monday-WorkingHours.pcap_ISCX.csv",
+            "rows": 529918,
+            "size_mb": 168.73,
+            "labels": {
+                "BENIGN": 529918
+            }
+        },
+        {
+            "file": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+            "rows": 288602,
+            "size_mb": 79.25,
+            "labels": {
+                "BENIGN": 288566,
+                "Infiltration": 36
+            }
+        },
+        {
+            "file": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+            "rows": 170366,
+            "size_mb": 49.61,
+            "labels": {
+                "BENIGN": 168186,
+                "Web Attack ï¿½ Brute Force": 1507,
+                "Web Attack ï¿½ XSS": 652,
+                "Web Attack ï¿½ Sql Injection": 21
+            }
+        },
+        {
+            "file": "Tuesday-WorkingHours.pcap_ISCX.csv",
+            "rows": 445909,
+            "size_mb": 128.82,
+            "labels": {
+                "BENIGN": 432074,
+                "FTP-Patator": 7938,
+                "SSH-Patator": 5897
+            }
+        },
+        {
+            "file": "Wednesday-workingHours.pcap_ISCX.csv",
+            "rows": 692703,
+            "size_mb": 214.74,
+            "labels": {
+                "BENIGN": 440031,
+                "DoS slowloris": 5796,
+                "DoS Hulk": 231073,
+                "DoS Slowhttptest": 5499,
+                "DoS GoldenEye": 10293,
+                "Heartbleed": 11
+            }
+        }
+    ]
+}

@@ -1,0 +1,5 @@
+traffic_class,records,predicted_malicious,malicious_prediction_rate
+BENIGN,402480,310,0.0007702246074339097
+Bot,1956,0,0.0
+DDoS,128025,81162,0.6339543057996485
+PortScan,158718,529,0.0033329553043763152

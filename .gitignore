@@ -1,0 +1,44 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.local
+.ipynb_checkpoints/
+.pytest_cache/
+data/raw/*
+data/processed/*
+models/*.pkl
+models/*.joblib
+node_modules/
+.next/
+dist/
+coverage/
+*.log
+
+data/database/*
+!data/database/.gitkeep
+
+# Playwright and coverage artifacts
+playwright-report/
+test-results/
+playwright/.cache/
+.coverage
+
+# Temporary CI environment
+.venv-ci/
+
+# Development exports and backups
+frontend_source.txt
+*.bak
+
+# Generated build metadata
+*.tsbuildinfo
+
+# Generated testing reports
+reports/testing/backend_coverage/
+reports/testing/backend_results.xml
+
+# Additional generated testing reports
+reports/testing/unit_coverage/
+reports/testing/unit_results.xml
+backend-ci-results.xml

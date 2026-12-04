@@ -1,0 +1,54 @@
+{
+    "experiment": "cross_day_binary_xgboost",
+    "training_days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday"
+    ],
+    "evaluation_day": "Friday",
+    "training_files": [
+        "Monday-WorkingHours.pcap_ISCX.csv",
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+        "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+        "Tuesday-WorkingHours.pcap_ISCX.csv",
+        "Wednesday-workingHours.pcap_ISCX.csv"
+    ],
+    "evaluation_files": [
+        "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+        "Friday-WorkingHours-Morning.pcap_ISCX.csv"
+    ],
+    "training_records": 174866,
+    "valid_test_records_before_overlap_filter": 702718,
+    "training_overlap_removed": 11539,
+    "evaluation_records": 691179,
+    "features": 70,
+    "training_class_distribution": {
+        "benign": 97485,
+        "malicious": 77381
+    },
+    "evaluation_class_distribution": {
+        "benign": 402480,
+        "malicious": 288699
+    },
+    "decision_threshold": 0.5,
+    "accuracy": 0.7000516508748096,
+    "balanced_accuracy": 0.6410961536514821,
+    "precision": 0.9962195582980695,
+    "recall": 0.28296253191039805,
+    "f1": 0.4407391421634745,
+    "roc_auc": 0.7534803204394906,
+    "average_precision": 0.7718924879564555,
+    "false_positive_rate": 0.0007702246074339097,
+    "false_negative_rate": 0.717037468089602,
+    "confusion_matrix": {
+        "true_negative": 402170,
+        "false_positive": 310,
+        "false_negative": 207008,
+        "true_positive": 81691
+    },
+    "training_time_seconds": 2.365,
+    "random_state": 42,
+    "production_model_modified": false
+}
