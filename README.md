@@ -539,3 +539,43 @@ ICISSP, 2018.
 
 See [DATASET_LICENSE.md](DATASET_LICENSE.md)
 for dataset attribution and redistribution details.
+
+## Live Deployment
+
+NetSentinel AI is deployed as a full-stack public demonstration on Vercel.
+
+- Live Dashboard: https://netsentinel-ai-dashboard.vercel.app/
+- Backend API: https://netsentinel-ai-nine.vercel.app/
+- Interactive API Documentation: https://netsentinel-ai-nine.vercel.app/docs
+
+### Deployment Architecture
+
+- Frontend: Next.js and TypeScript on Vercel.
+- Backend: FastAPI on Vercel Python serverless functions.
+- Machine Learning: CPU-only XGBoost and Isolation Forest.
+- Database: Temporary SQLite storage in the serverless environment.
+- Hosting: Vercel Hobby.
+
+### Deployment Verification
+
+- 229 previously passing local automated tests.
+- 155 backend and machine learning tests.
+- 74 frontend Playwright tests.
+- 10 live API endpoints verified with HTTP 200 responses.
+- Live cloud machine learning predictions verified.
+- All six frontend modules rendered successfully.
+
+### Public Demonstration Limitations
+
+- Network traffic is simulated using CIC-IDS2017 records.
+- SQLite storage is temporary and instance-local.
+- Prediction history may reset or differ between requests.
+- Rate limits are instance-local rather than globally enforced.
+- Custom prediction requests and CSV uploads are restricted in public mode.
+- Automatic traffic simulation is disabled in public mode.
+- The network topology is illustrative.
+- Benchmark accuracy does not represent guaranteed real-world performance.
+
+The complete application, including persistent local storage and
+custom CSV analysis, is available when running locally.
+
