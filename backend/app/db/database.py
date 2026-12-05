@@ -9,7 +9,6 @@ from sqlalchemy.orm import DeclarativeBase, sessionmaker
 ROOT = Path(__file__).resolve().parents[3]
 
 DATABASE_DIR = ROOT / "data" / "database"
-DATABASE_DIR.mkdir(parents=True, exist_ok=True)
 
 DATABASE_PATH = Path(
     os.getenv(
